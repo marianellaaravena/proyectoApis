@@ -1,0 +1,87 @@
+<div class="container py-4">
+
+  <div class="text-center mb-4">
+    <h1 class="fw-bold">🎬 Buscador de Películas</h1>
+  </div>
+
+  <div class="row justify-content-center mb-5">
+
+    <div class="col-md-8">
+
+      <div class="input-group">
+
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Ej: Batman, Matrix, Avatar..."
+          [(ngModel)]="busqueda"
+          >
+
+        <button
+          class="btn btn-primary"
+          (click)="buscarPeliculas()">
+
+          Buscar
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div *ngIf="loading" class="text-center my-5">
+
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+
+    <p class="mt-3">Buscando películas...</p>
+
+  </div>
+
+  <div
+    *ngIf="!loading && listaPeliculas.length === 0"
+    class="alert alert-warning text-center">
+
+    No se encontraron películas.
+
+  </div>
+
+  <div *ngIf="!loading" class="row g-4">
+
+    <div
+      class="col-12 col-sm-6 col-lg-4 col-xl-3"
+      *ngFor="let peli of listaPeliculas">
+
+      <div class="card h-100 shadow-sm border-0 pelicula-card">
+
+        <img
+          [src]="peli.Poster"
+          class="card-img-top"
+          [alt]="peli.Title"
+          style="height: 420px; object-fit: cover;">
+
+        <div class="card-body d-flex flex-column">
+
+          <h5 class="card-title fw-bold">
+            {{ peli.Title }}
+          </h5>
+
+          <p class="text-muted mb-2">
+            Año: {{ peli.Year }}
+          </p>
+
+          <span class="badge bg-primary mb-3">
+            {{ peli.Type | uppercase }}
+          </span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

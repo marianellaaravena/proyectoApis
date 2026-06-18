@@ -1,0 +1,65 @@
+<div class="container my-5 animate__animated animate__fadeIn">
+  <div class="row justify-content-center">
+    <div class="col-md-9 col-lg-8">
+      
+      <div class="caja-audio shadow-lg rounded p-4 p-md-5">
+        
+        <div class="text-center mb-5 pb-3 border-bottom border-secondary">
+          <h1 class="h2 fw-bold text-white mb-2 tracking-wide">
+            <span class="text-info">🎙️</span> SÍNTESIS DE VOZ NATIVA
+          </h1>
+          <p class="text-muted small text-uppercase tracking-wider">
+            Módulo de Procesamiento de Texto a Audio Multimedia
+          </p>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label fw-semibold text-info small text-uppercase tracking-wider mb-2">
+            Texto a procesar por el sistema
+          </label>
+          <textarea class="form-control consola-input p-3" 
+                    rows="6" 
+                    [(ngModel)]="textoUsuario" 
+                    placeholder="Escriba aquí el mensaje o fragmento de código que desea que la computadora reproduzca en voz alta..."></textarea>
+        </div>
+
+        <div class="mb-5">
+          <label class="form-label fw-semibold text-info small text-uppercase tracking-wider mb-2">
+            Seleccionar voz 
+          </label>
+          <select class="form-select consola-select p-3" [(ngModel)]="vozSeleccionadaName">
+            <option *ngFor="let voz of listaVoces" [value]="voz.name">
+              {{ voz.name }} — ({{ voz.lang | uppercase }})
+            </option>
+            <option *ngIf="listaVoces.length === 0" value="">Cargando catálogo de voces locales...</option>
+          </select>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-sm-8">
+            <button class="btn btn-info-consola w-100 fw-bold py-3 text-uppercase tracking-wide d-flex justify-content-center align-items-center" 
+                    (click)="procesarTexto()" 
+                    [disabled]="cargando || !textoUsuario.trim()">
+              <span *ngIf="cargando" class="spinner-border spinner-border-sm me-2" role="status"></span>
+              <span>{{ reproduciendo ? '🎙️ Reproduciendo en Vivo...' : 'Escuchar el texto ➔' }}</span>
+            </button>
+          </div>
+          <div class="col-sm-4">
+            <button class="btn btn-danger-consola w-100 fw-bold py-3 text-uppercase tracking-wide" 
+                    (click)="detenerAudio()" 
+                    [disabled]="!reproduciendo">
+              ⏹️ Detener
+            </button>
+          </div>
+        </div>
+
+        <div *ngIf="reproduciendo" class="mt-4 p-3 aviso-ondas text-center rounded fw-bold">
+          <span class="spinner-grow spinner-grow-sm me-2" role="status"></span>
+          Canal de audio abierto emitiendo señal...
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,61 @@
+.caja-audio {
+  background-color: #3d3f44; 
+  border: 3px solid #e5e8e9; 
+  min-height: 550px; 
+  color: #ffffff;
+}
+
+.consola-input {
+  background-color: #eaebee !important;
+  border: 1px solid #334155 !important;
+  color: #000000 !important; 
+  border-radius: 8px;
+  font-family: 'Courier New', Courier, monospace; 
+  resize: none;
+}
+
+.consola-input:focus, .consola-select:focus {
+  border-color: #00d2ff !important;
+  box-shadow: 0 0 0 0.25rem rgba(0, 210, 255, 0.25) !important;
+}
+
+.consola-select {
+  background-color: #111625 !important;
+  border: 1px solid #080808 !important;
+  color: #ffffff !important;
+  border-radius: 8px;
+}
+
+.btn-info-consola {
+  background-color: #00d2ff;
+  color: #0f172a;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 210, 255, 0.2);
+}
+
+.btn-info-consola:hover:not(:disabled) {
+  background-color: #00b4db;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.btn-danger-consola {
+  background-color: #ef4444;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+.btn-danger-consola:hover:not(:disabled) {
+  background-color: #dc2626;
+  transform: translateY(-2px);
+}
+
+.aviso-ondas {
+  background-color: rgba(0, 210, 255, 0.1);
+  border: 1px solid #00d2ff;
+  color: #00d2ff;
+  letter-spacing: 0.05rem;
+}

@@ -1,0 +1,71 @@
+<div class="container my-5 animate__animated animate__fadeIn">
+  <div class="row justify-content-center">
+    <div class="col-md-9 col-lg-8">
+      
+      <div class="caja-conversor shadow-lg rounded p-4 p-md-5">
+        
+        <div class="text-center mb-5 pb-3 border-bottom border-secondary">
+          <h1 class="h2 fw-bold text-white mb-2 tracking-wide">
+            <span class="text-success">💱</span> CONVERSOR DE DIVISAS
+          </h1>
+          <p class="text-muted small text-uppercase tracking-wider">
+            Monitor de tipos de cambio internacionales en tiempo real
+          </p>
+        </div>
+
+        <div *ngIf="cargando" class="text-center my-5 py-4">
+          <div class="spinner-border text-success" role="status"></div>
+          <p class="text-muted small mt-3 text-uppercase tracking-widest">Sincronizando índices globales...</p>
+        </div>
+
+        <div *ngIf="!cargando">
+          
+          <div class="mb-4">
+            <label class="form-label fw-semibold text-success small text-uppercase tracking-wider mb-2">
+              Monto total a convertir
+            </label>
+            <input type="number" 
+                   class="form-control consola-input p-3 text-center fw-bold h3 mb-0" 
+                   [(ngModel)]="montoIngresado" 
+                   (input)="calcularConversion()"
+                   placeholder="0.00" 
+                   min="1">
+          </div>
+
+          <div class="row g-3 mb-5">
+            <div class="col-6">
+              <label class="form-label small fw-bold text-muted text-uppercase tracking-wider">Moneda Base:</label>
+              <select class="form-select consola-select p-3" [(ngModel)]="monedaOrigen" (change)="calcularConversion()">
+                <option *ngFor="let m of listaMonedas" [value]="m">{{ m }}</option>
+              </select>
+            </div>
+            
+            <div class="col-6">
+              <label class="form-label small fw-bold text-muted text-uppercase tracking-wider">Moneda Destino:</label>
+              <select class="form-select consola-select p-3" [(ngModel)]="monedaDestino" (change)="calcularConversion()">
+                <option *ngFor="let m of listaMonedas" [value]="m">{{ m }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pantalla-resultado p-4 rounded text-center shadow-inner border border-secondary">
+            <span class="text-muted small d-block mb-2 text-uppercase fw-semibold tracking-wider">Resultado de la Operación</span>
+            
+            <h3 class="fw-bold text-muted mb-1">
+              {{ montoIngresado | number:'1.0-2' }} <span class="text-white-50">{{ monedaOrigen }}</span>
+            </h3>
+            
+            <div class="text-success my-2 fw-bold opacity-75">⬇️ EQUIVALE EN EL MERCADO A ⬇️</div>
+            
+            <h1 class="display-4 fw-extrabold text-success mb-0 tracking-tight">
+              {{ resultadoCalculado | number:'1.2-2' }} <span class="text-white font-monospace fs-2">{{ monedaDestino }}</span>
+            </h1>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,130 @@
+<div class="container my-5 animate__animated animate__fadeIn">
+  <div class="row justify-content-center">
+    <div class="col-12">
+      
+      <div class="caja-recetas shadow-lg rounded p-4 p-md-5">
+        
+        <div class="text-center mb-5 pb-3 border-bottom border-secondary">
+          <h1 class="h2 fw-bold text-white mb-2 tracking-wide">
+            <span class="text-nutrition">🥗</span> PANEL DE RECETAS 
+          </h1>
+          
+        </div>
+
+        <div class="row justify-content-center mb-5">
+          <div class="col-md-8">
+            <div class="input-group input-group-lg border border-secondary rounded">
+              <input type="text" 
+                     class="form-control consola-input bg-transparent border-0 text-white px-4" 
+                     [(ngModel)]="terminoBusqueda"
+                     placeholder="Ej: pizza, chicken, salad..." 
+                     (keyup.enter)="ejecutarBusqueda()">
+              <button class="btn btn-nutrition-action px-4 fw-bold text-uppercase" 
+                      type="button" 
+                      (click)="ejecutarBusqueda()"
+                      [disabled]="loading || !terminoBusqueda.trim()">
+                Buscar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="loading" class="text-center my-5 py-4">
+          <div class="spinner-border text-nutrition-spinner" role="status"></div>
+          <p class="text-blue small mt-3 text-uppercase tracking-widest">Analizando base de datos nutricional...</p>
+        </div>
+
+        <div *ngIf="errorMensaje" class="alert alert-custom text-center p-3 border border-warning rounded">
+          ⚠️ {{ errorMensaje }}
+        </div>
+
+        <div class="table-responsive rounded border border-secondary mt-4" *ngIf="!loading && listaRecetas.length > 0">
+          <table class="table table-dark table-hover mb-0 alignment-table">
+            <thead class="table-header-custom small text-uppercase tracking-wider">
+              <tr>
+                <th scope="col" style="width: 15%;">Name</th>
+                <th scope="col" style="width: 35%;">Description</th>
+                <th scope="col" style="width: 25%;">Ingredientes</th>
+                <th scope="col" style="width: 15%;">Imagen</th>
+                <th scope="col" style="width: 10%;" class="text-center">Detalle</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let receta of listaRecetas">
+                <td class="fw-bold text-white align-middle">{{ receta.name }}</td>
+                
+                <td class="text-white align-middle small text-description">{{ receta.description }}</td>
+                
+                <td class="align-middle small text-white-50">
+                  <div *ngFor="let ing of receta.ingredients?.slice(0, 4)" class="mb-1">
+                    • {{ ing.name }}
+                  </div>
+                  <span *ngIf="receta.ingredients?.length > 4" class="text-nutrition small font-italic">...y más</span>
+                </td>
+                
+                <td class="align-middle">
+                  <img [src]="receta.image || 'assets/no-food.png'" 
+                       [alt]="receta.name" 
+                       class="img-fluid rounded border border-secondary object-fit-cover shadow-sm bg-black" 
+                       style="width: 80px; height: 60px;">
+                </td>
+                
+                <td class="text-white align-middle text-center">
+                  <button class="btn btn-outline-nutrition btn-sm fw-bold text-uppercase tracking-wide px-2 py-2 w-100"
+                          (click)="abrirTraduccion(receta.description)">
+                    Traducir
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+<div class="modal fade show d-block" *ngIf="mostrarModal" tabindex="-1" style="background: rgba(0,0,0,0.75);">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content consola-modal border border-warning shadow-lg">
+      
+      <div class="modal-header border-bottom border-secondary bg-dark-tech">
+        <h5 class="modal-title fw-bold text-warning tracking-wide">
+          🌐 TRADUCCIÓN DE RECETA
+        </h5>
+        <button type="button" class="btn-close btn-close-white" (click)="cerrarModal()"></button>
+      </div>
+      
+      <div class="modal-body bg-dark-tech">
+        
+        <div class="mb-4">
+          <label class="form-label small text-muted text-uppercase tracking-wider">Descripción Original (EN):</label>
+          <p class="text-white-50 small bg-black p-3 rounded border border-secondary font-monospace">
+            {{ textoOriginal }}
+          </p>
+        </div>
+
+        <div *ngIf="traduciendo" class="text-center my-4">
+          <div class="spinner-border text-warning spinner-border-sm" role="status"></div>
+          <p class="text-muted small mt-2 text-uppercase tracking-widest">Traduciendo buffer...</p>
+        </div>
+
+        <div class="mb-2" *ngIf="!traduciendo">
+          <label class="form-label small text-warning text-uppercase tracking-wider fw-bold">Resultado en Español:</label>
+          <div class="p-3 rounded border border-warning bg-input-tech shadow-inner animate__animated animate__fadeIn">
+            <p class="text-black mb-0 fw-semibold">{{ textoTraducido }}</p>
+          </div>
+        </div>
+
+      </div>
+      
+      <div class="modal-footer border-top border-secondary bg-dark-tech">
+        <button type="button" class="btn btn-secondary text-uppercase fw-bold tracking-wide px-4" (click)="cerrarModal()">
+          Cerrar
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
